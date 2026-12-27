@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1830">
+    <title>BankMCP Demo</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="BankMCP home">
+          <span class="brand-mark">B</span>
+          <span>Bank<span class="brand-light">MCP</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="local-indicator"><i></i> LOCAL AI · OLLAMA</span>
+          <button id="logout-button" class="button button-quiet" type="button" hidden>Sign out</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="login-panel" class="login-layout">
+          <div class="intro">
+            <div class="eyebrow">YOUR BANK, IN A CHAT</div>
+            <h1>Meet your<br><span>banking assistant.</span></h1>
+            <p>Ask about your balances or prepare a transfer. Your assistant uses the bank's MCP tools and a model running locally with Ollama.</p>
+            <div class="privacy-note">
+              <span class="privacy-icon">◆</span>
+              <span>Your password is sent only to the local bank API for sign-in, never to the language model.</span>
+            </div>
+          </div>
+          <form id="login-form" class="card login-card">
+            <div class="card-kicker">SECURE CUSTOMER ACCESS</div>
+            <h2>Sign in to your demo</h2>
+            <p class="muted">Use your seeded demo customer credentials.</p>
+            <label for="user-id">Customer ID</label>
+            <input id="user-id" name="userId" autocomplete="username" value="customer-demo" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button id="login-button" class="button button-primary button-wide" type="submit">Continue securely <span>→</span></button>
+            <p id="login-error" class="error-text" role="alert"></p>
+          </form>
+        </section>
+
+        <section id="chat-panel" class="chat-layout" hidden>
+          <aside class="sidebar">
+            <div class="sidebar-heading">YOUR DEMO BANK</div>
+            <div class="bank-card">
+              <div class="bank-icon">▦</div>
+              <div>
+                <strong>Demo Bank</strong>
+                <span>USD · Checking &amp; savings</span>
+              </div>
+            </div>
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-heading">TRY ASKING</div>
+            <button class="suggestion" data-prompt="Show my balance and list my accounts">Show my balance <span>↗</span></button>
+            <button class="suggestion" data-prompt="What accounts can I transfer money from?">Available accounts <span>↗</span></button>
+            <button class="suggestion" data-prompt="Transfer $25 from demo-current to demo-recipient-current">Prepare a $25 transfer <span>↗</span></button>
+            <div class="safety-card">
+              <span class="safety-check">✓</span>
+              <div><strong>Transfers need your approval</strong><p>Review every transfer before it moves money.</p></div>
+            </div>
+          </aside>
+
+          <section class="chat-card" aria-label="Bank assistant chat">
+            <div class="chat-heading">
+              <div class="assistant-avatar">✦</div>
+              <div>
+                <strong>Banking assistant</strong>
+                <span><i></i> Connected to your bank</span>
+              </div>
+              <div id="model-name" class="model-badge">OLLAMA</div>
+            </div>
+            <div id="messages" class="messages" aria-live="polite"></div>
+            <div id="confirmation-area"></div>
+            <form id="chat-form" class="composer">
+              <textarea id="message-input" rows="1" maxlength="4000" placeholder="Ask about your money…" aria-label="Message" required></textarea>
+              <button id="send-button" class="send-button" type="submit" aria-label="Send message">↑</button>
+              <div class="composer-note">Bank actions are limited to your signed-in customer session.</div>
+            </form>
+          </section>
+        </section>
+      </main>
+      <footer><span>BankMCP Demo</span><span>Local model · Customer-authorized tools · Transfer confirmation</span></footer>
+    </div>
+    <script src="/chat.js" defer></script>
+  </body>
+</html>

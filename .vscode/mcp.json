@@ -1,0 +1,20 @@
+{
+  "servers": {
+    "bank-infrastructure": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}\\BankInfra\\MCP\\server.js"],
+      "env": {
+        "BANK_API_URL": "${input:bankApiUrl}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "bankApiUrl",
+      "type": "promptString",
+      "description": "Bank REST API URL",
+      "default": "http://127.0.0.1:3000"
+    }
+  ]
+}

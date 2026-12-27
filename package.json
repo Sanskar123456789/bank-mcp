@@ -1,0 +1,19 @@
+{
+  "name": "bankmcp",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "start:api": "node --env-file=.env app.js",
+    "start:mcp": "node --env-file=.env BankInfra/MCP/server.js",
+    "start:chatbot": "node --env-file=.env BankInfra/Chatbot/server.js",
+    "seed:demo": "node --env-file=.env BankInfra/DataModels/seedDemo.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3"
+  }
+}
